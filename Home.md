@@ -1,4 +1,6 @@
----mermaid
+# 📘 Schéma MCD / MLD de BookBuddy
+
+```mermaid
 erDiagram
     %% ENTITÉS PRINCIPALES
     UTILISATEUR ||--o{ LIVRE : possède
@@ -43,5 +45,3 @@ erDiagram
         string badge_id
         date date_obtention
     }
-
-
