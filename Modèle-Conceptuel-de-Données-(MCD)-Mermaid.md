@@ -1,5 +1,3 @@
-# Schéma MCD de BookBuddy avec Mermaid
-
 ```mermaid
 erDiagram
     UTILISATEUR {
