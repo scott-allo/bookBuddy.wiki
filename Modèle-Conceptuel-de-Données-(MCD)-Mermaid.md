@@ -1,47 +1,56 @@
-# 📘 Schéma MCD de BookBuddy avec Mermaid
+# Schéma MCD de BookBuddy avec Mermaid
 
 ```mermaid
 erDiagram
-    %% ENTITÉS PRINCIPALES
-    UTILISATEUR ||--o{ LIVRE : possède
-    UTILISATEUR ||--o{ BADGE_UTILISATEUR : obtient
-
-    %% ATTRIBUTS UTILISATEUR
     UTILISATEUR {
-        string id
-        string nom
-        string email
-        string mdp_hash
-        date date_inscription
-        array favoris_ids
-        array badges_obtenus
+        id PK
+        nom
+        email
+        mdp_hash
+        date_inscr
     }
 
-    %% ATTRIBUTS LIVRE
     LIVRE {
-        string id
-        string titre
-        string auteur
-        string image_url
-        int nb_pages
-        string categorie
-        string user_id
-        object progression
+        id PK
+        titre
+        auteur
+        image_url
+        nb_pages
+        categorie
+        user_id FK
     }
 
-    %% ATTRIBUTS BADGE
+    FAVORI {
+        id PK
+        user_id FK
+        livre_id FK
+        date_ajout
+    }
+
+    PROGRESSION_LECTURE {
+        id PK
+        livre_id FK
+        etat
+        derniere_page
+        date_maj
+    }
+
     BADGE {
-        string id
-        string nom
-        string description
-        string icone_url
-        string condition
+        id PK
+        nom
+        description
+        icone_url
     }
 
-    %% RELATION BADGE UTILISATEUR (embedded dans utilisateur)
     BADGE_UTILISATEUR {
-        string id
-        string user_id
-        string badge_id
-        date date_obtention
+        id PK
+        user_id FK
+        badge_id FK
+        date_obtention
     }
+
+    UTILISATEUR ||--o{ LIVRE : "possède"
+    UTILISATEUR ||--o{ FAVORI : "ajoute"
+    LIVRE ||--o{ FAVORI : "est favori"
+    LIVRE ||--|| PROGRESSION_LECTURE : "a une progression"
+    UTILISATEUR ||--o{ BAD
