@@ -1,4 +1,4 @@
-# 📘 Schéma MCD de BookBuddy
+# 📘 Schéma MCD de BookBuddy avec Mermaid
 
 ```mermaid
 erDiagram
