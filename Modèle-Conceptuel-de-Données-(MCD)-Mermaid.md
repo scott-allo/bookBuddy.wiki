@@ -1,54 +1,56 @@
 ```mermaid
 erDiagram
     UTILISATEUR {
-        id PK
-        nom
-        email
-        mdp_hash
-        date_inscr
+        int id
+        string nom
+        string email
+        string mdp_hash
+        date date_inscr
     }
 
     LIVRE {
-        id PK
-        titre
-        auteur
-        image_url
-        nb_pages
-        categorie
-        user_id FK
+        int id
+        string titre
+        string auteur
+        string image_url
+        int nb_pages
+        string categorie
+        int user_id
     }
 
     FAVORI {
-        id PK
-        user_id FK
-        livre_id FK
-        date_ajout
+        int id
+        int user_id
+        int livre_id
+        date date_ajout
     }
 
     PROGRESSION_LECTURE {
-        id PK
-        livre_id FK
-        etat
-        derniere_page
-        date_maj
+        int id
+        int livre_id
+        string etat
+        int derniere_page
+        date date_maj
     }
 
     BADGE {
-        id PK
-        nom
-        description
-        icone_url
+        int id
+        string nom
+        string description
+        string icone_url
     }
 
     BADGE_UTILISATEUR {
-        id PK
-        user_id FK
-        badge_id FK
-        date_obtention
+        int id
+        int user_id
+        int badge_id
+        date date_obtention
     }
 
     UTILISATEUR ||--o{ LIVRE : "possède"
     UTILISATEUR ||--o{ FAVORI : "ajoute"
     LIVRE ||--o{ FAVORI : "est favori"
-    LIVRE ||--|| PROGRESSION_LECTURE : "a une progression"
-    UTILISATEUR ||--o{ BAD
+    LIVRE ||--|| PROGRESSION_LECTURE : "a progression"
+    UTILISATEUR ||--o{ BADGE_UTILISATEUR : "obtient"
+    BADGE ||--o{ BADGE_UTILISATEUR : "est attribué"
+```
