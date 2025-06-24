@@ -1,3 +1,4 @@
+---mermaid
 erDiagram
     %% ENTITÉS PRINCIPALES
     UTILISATEUR ||--o{ LIVRE : possède
