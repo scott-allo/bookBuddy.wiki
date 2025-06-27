@@ -1,3 +1,4 @@
+'''mermaid
 erDiagram
     UTILISATEUR {
         string _id
